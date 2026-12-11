@@ -118,7 +118,8 @@ fun TranslateApp(
             // Coming back to the app: get Google's list of languages if ours is missing or old.
             LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
                 container.catalog.publish()
-                container.catalog.refreshIfStale()
+                // Without a key there is no list to ask Google for.
+                if (container.cloud.hasKey || container.demoEngine.value != null) container.catalog.refreshIfStale()
                 container.speaker.warmUp()
             }
 

@@ -41,8 +41,6 @@ enum class CloudError {
     NETWORK,
     /** Google's side failed. */
     SERVER,
-    /** Without a key: Google is limiting or refusing its free web translation for now. */
-    FREE_REFUSED,
     UNKNOWN,
 }
 
@@ -59,8 +57,6 @@ data class CloudEndpoints(
     val translation: String = "https://translation.googleapis.com",
     val speech: String = "https://speech.googleapis.com",
     val voice: String = "https://texttospeech.googleapis.com",
-    /** Google Translate's keyless web endpoint, used while no key is set up. */
-    val web: String = WebTranslationEngine.DEFAULT_BASE,
 ) {
     fun of(service: CloudService): String = when (service) {
         CloudService.TRANSLATION -> translation
@@ -70,7 +66,7 @@ data class CloudEndpoints(
 
     companion object {
         /** Every service on one host, as the test server does. */
-        fun single(base: String): CloudEndpoints = base.trimEnd('/').let { CloudEndpoints(it, it, it, it) }
+        fun single(base: String): CloudEndpoints = base.trimEnd('/').let { CloudEndpoints(it, it, it) }
     }
 }
 
@@ -182,7 +178,7 @@ class GoogleCloud(
     }
 }
 
-internal suspend fun Call.await(): Response = suspendCancellableCoroutine { continuation ->
+private suspend fun Call.await(): Response = suspendCancellableCoroutine { continuation ->
     continuation.invokeOnCancellation { cancel() }
     enqueue(object : Callback {
         override fun onFailure(call: Call, e: IOException) {

@@ -23,25 +23,10 @@ Quinze captures prises sur l'émulateur Wear OS (écran rond de la Pixel Watch 2
 > Projet personnel, non affilié à Google. Le nom et le logo Google Traduction appartiennent à
 > Google : l'APK est destiné à ton usage personnel, pas à être distribué.
 
-## Avec ou sans clé API
-
-L'app traduit de deux façons, et choisit seule :
-
-| | Sans clé (mode gratuit) | Avec une clé Google Cloud |
-|---|---|---|
-| Service | celui du site translate.google.com | API officielle Cloud Translation |
-| Mise en route | aucune : installer l'APK | clé + facturation Google Cloud (ci-dessous) |
-| Fiabilité | **non garantie** : ce n'est pas une API officielle, Google peut la limiter ou la refuser sans prévenir (l'app affiche alors « Service gratuit refusé ») | garantie, 500 000 caractères offerts par mois |
-| Dictée et lecture | celles de la montre | celles de la montre, plus Google Cloud pour les langues qu'elle ne gère pas |
-
-Dès qu'une clé est présente (dans l'APK ou saisie dans *Paramètres > Clé API*), c'est elle qui
-sert ; sans clé, l'app passe par le service gratuit. Les langues téléchargées restent traduites
-sur la montre dans les deux cas quand le réseau ou Google fait défaut.
-
-## Mise en route avec une clé (≈ 10 minutes, une seule fois)
+## Mise en route (≈ 10 minutes, une seule fois)
 
 Google ne fournit officiellement son moteur de traduction aux applications qu'à travers Google
-Cloud, avec une **clé API** personnelle. Pour une traduction fiable, il faut donc créer la tienne,
+Cloud, avec une **clé API** personnelle. Il faut donc créer la tienne,
 puis lancer un script qui fait le reste.
 
 ### 1. La clé API Google Cloud (≈ 5 minutes)
@@ -77,8 +62,8 @@ Il demande la clé, **la vérifie auprès de Google** (et te dit précisément c
 activée, facturation, restriction…), compile l'APK signé dans `release/Traduction-WearOS.apk`,
 puis l'installe en te guidant pour connecter la montre.
 
-Sans clé (`python tools/setup.py --no-key`), l'APK se compile quand même et traduit en mode
-gratuit ; une clé peut être ajoutée plus tard sur la montre, dans *Paramètres > Clé API* (au moment de taper, le téléphone propose son propre
+Sans clé (`python tools/setup.py --no-key`), l'APK se compile quand même : seules les langues
+téléchargées se traduisent alors (sur la montre), et une clé peut être ajoutée plus tard sur la montre, dans *Paramètres > Clé API* (au moment de taper, le téléphone propose son propre
 clavier : on peut y coller la clé).
 
 ### 3. Installation sur la montre (adb sans fil)
@@ -149,7 +134,7 @@ Pour la **complication** : appui long sur le cadran > personnaliser > Traduction
 gradlew :app:testDebugUnitTest      # tests + captures d'écran de tous les écrans (app/build/screens)
 gradlew :app:assembleDebug          # version de test, avec mode démo
 gradlew :app:assembleRelease        # version finale (un seul variant à la fois sur un PC de 8 Go)
-python tools/mock_google.py         # faux Google local (Cloud et service gratuit), pour les essais
+python tools/mock_google.py         # faux Google Cloud local, pour essayer sans clé
 ```
 
 Version de test sur un émulateur Wear OS :

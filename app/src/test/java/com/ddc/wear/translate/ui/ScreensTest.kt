@@ -24,7 +24,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import com.ddc.wear.translate.LaunchRequest
-import com.ddc.wear.translate.cloud.CloudTranslationEngine
 import com.ddc.wear.translate.cloud.CloudError
 import com.ddc.wear.translate.cloud.CloudException
 import com.ddc.wear.translate.cloud.CloudService
@@ -216,17 +215,18 @@ class ScreensTest {
     }
 
     @Test
-    fun without_an_api_key_the_free_service_translates() {
+    fun without_an_api_key_translating_leads_to_the_key_screen() {
         val app = TestApp(apiKey = "", engine = null, seed = false)
         launch(app)
-        assertFalse(shown("API key needed"))
         compose.shot("home_no_key")
 
         tapIcon("Type")
         typeOnKeyboard("Merci beaucoup")
 
-        compose.onNodeWithText("Thank you very much").assertIsDisplayed()
-        assertEquals(1, app.entries.size)
+        compose.onNodeWithText("API key needed").assertIsDisplayed()
+        tap("API key")
+        compose.onNodeWithText("No API key").assertIsDisplayed()
+        compose.shot("api_key_none_app")
     }
 
     @Test
@@ -234,38 +234,9 @@ class ScreensTest {
         val app = TestApp(apiKey = "", engine = null, seed = false)
         launch(app)
         tap("Settings")
-        tap("None: free mode")
+        tap("None: offline only")
 
         compose.onNodeWithText("No API key").assertIsDisplayed()
-        compose.shot("api_key_none_app")
-    }
-
-    @Test
-    fun the_free_service_refusing_is_explained() {
-        val app = TestApp(apiKey = "", engine = null, seed = false)
-        app.web.failure = CloudError.FREE_REFUSED
-        launch(app)
-        tapIcon("Type")
-        typeOnKeyboard("Merci beaucoup")
-
-        compose.onNodeWithText("Free service refused").assertIsDisplayed()
-        compose.shot("result_free_refused")
-
-        // Its way out: the screen where a key is added.
-        tap("API key")
-        compose.onNodeWithText("No API key").assertIsDisplayed()
-    }
-
-    @Test
-    fun a_key_takes_over_from_the_free_service() {
-        val app = TestApp(apiKey = "", engine = null, seed = false)
-        assertTrue(app.container.engine === app.web)
-
-        app.container.apiKeys.setTyped(TEST_KEY)
-        assertTrue(app.container.engine is CloudTranslationEngine)
-
-        app.container.apiKeys.setTyped(null)
-        assertTrue(app.container.engine === app.web)
     }
 
     @Test

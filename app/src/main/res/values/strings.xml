@@ -107,11 +107,11 @@
 
     <!-- API key -->
     <string name="api_key">API key</string>
-    <string name="key_none">None: free mode</string>
+    <string name="key_none">None: offline only</string>
     <string name="key_built_in">Built in</string>
     <string name="key_typed">Typed on the watch</string>
     <string name="key_status_none">No API key</string>
-    <string name="key_status_none_body">Without a key, translations use Google Translate\'s free web service, which Google may limit. A Google Cloud key makes them dependable.</string>
+    <string name="key_status_none_body">Without a key, only downloaded languages are translated, on the watch. A Google Cloud key opens online translation.</string>
     <string name="key_status_built_in">Built-in key</string>
     <string name="key_status_typed">Key typed here</string>
     <string name="key_malformed">This does not look like a Google key (AIza… and 39 characters).</string>
@@ -138,8 +138,6 @@
     <string name="error_restricted_body">The key\'s restrictions block “%1$s”. Allow it in the Google Cloud console.</string>
     <string name="error_quota_title">Quota used up</string>
     <string name="error_quota_body">Your Google Cloud quota is exhausted for now. Try again later.</string>
-    <string name="error_free_refused_title">Free service refused</string>
-    <string name="error_free_refused_body">Google is limiting translation without a key for now. Try again later, or add an API key.</string>
     <string name="error_bad_request_title">Can\'t translate this</string>
     <string name="error_bad_request_body">Google could not handle the request. The language may not be supported.</string>
     <string name="error_network_title">No connection</string>

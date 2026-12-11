@@ -106,11 +106,11 @@
 
     <!-- Clé API -->
     <string name="api_key">Clé API</string>
-    <string name="key_none">Aucune : mode gratuit</string>
+    <string name="key_none">Aucune : hors connexion</string>
     <string name="key_built_in">Intégrée</string>
     <string name="key_typed">Saisie sur la montre</string>
     <string name="key_status_none">Aucune clé API</string>
-    <string name="key_status_none_body">Sans clé, les traductions passent par le service web gratuit de Google Traduction, que Google peut limiter. Une clé Google Cloud les rend fiables.</string>
+    <string name="key_status_none_body">Sans clé, seules les langues téléchargées se traduisent, sur la montre. Une clé Google Cloud ouvre la traduction en ligne.</string>
     <string name="key_status_built_in">Clé intégrée</string>
     <string name="key_status_typed">Clé saisie ici</string>
     <string name="key_malformed">Cela ne ressemble pas à une clé Google (AIza… et 39 caractères).</string>
@@ -137,8 +137,6 @@
     <string name="error_restricted_body">Les restrictions de la clé bloquent « %1$s ». Autorisez-la dans la console Google Cloud.</string>
     <string name="error_quota_title">Quota épuisé</string>
     <string name="error_quota_body">Votre quota Google Cloud est épuisé pour le moment. Réessayez plus tard.</string>
-    <string name="error_free_refused_title">Service gratuit refusé</string>
-    <string name="error_free_refused_body">Google limite pour l\'instant la traduction sans clé. Réessayez plus tard, ou ajoutez une clé API.</string>
     <string name="error_bad_request_title">Traduction impossible</string>
     <string name="error_bad_request_body">Google n\'a pas pu traiter la demande. La langue n\'est peut-être pas prise en charge.</string>
     <string name="error_network_title">Pas de connexion</string>

@@ -52,10 +52,8 @@ class TestApp(
     val locale: Locale = Locale.ENGLISH,
     apiKey: String = TEST_KEY,
     seed: Boolean = true,
-    /** Stands in for Google Cloud; null for the real client, which is only used with a key. */
+    /** Stands in for Google Cloud; null for the real client (which, without a key, never reaches the network). */
     val engine: FakeEngine? = FakeEngine(displayLocale = { locale }),
-    /** Stands in for the keyless web translation, used when there is neither [engine] nor key. */
-    val web: FakeEngine = FakeEngine(displayLocale = { locale }),
     online: () -> Boolean = { true },
     /** The on-device models; null for an app without offline languages. */
     val models: FakeModels? = null,
@@ -70,7 +68,6 @@ class TestApp(
         context = context,
         overrides = ContainerOverrides(
             engine = engine,
-            webEngine = web,
             speaker = speaker,
             watchVoice = watch,
             cloudVoice = cloudVoice,

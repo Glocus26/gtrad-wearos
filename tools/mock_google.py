@@ -17,9 +17,6 @@ Il répond comme les vraies API (mêmes chemins, mêmes JSON, mêmes erreurs) :
 
 Pour simuler une panne : GET /__mode?translation=api_disabled (ou billing, quota, restricted,
 server, slow, ok) ; pareil avec speech= et voice=.
-
-Sans clé, l'app passe par le service web gratuit, imité ici aussi :
-  GET/POST /translate_a/single        traduction sans clé ; GET /__mode?web=refused pour le refus (429)
 """
 import argparse
 import base64
@@ -70,7 +67,7 @@ ERRORS = {
     "server": (503, {"error": {"code": 503, "message": "The service is currently unavailable.", "status": "UNAVAILABLE"}}),
 }
 
-MODES = {"translation": "ok", "speech": "ok", "voice": "ok", "web": "ok"}
+MODES = {"translation": "ok", "speech": "ok", "voice": "ok"}
 STATE = {"key": ""}
 
 
@@ -136,29 +133,12 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", "0"))
         return json.loads(self.rfile.read(length) or b"{}")
 
-    def web(self, query):
-        mode = MODES["web"]
-        if mode == "refused":
-            body = b"<html><head><title>Sorry...</title></head><body>unusual traffic</body></html>"
-            self.send_response(429)
-            self.send_header("Content-Type", "text/html; charset=UTF-8")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-            return
-        text = query.get("q", [""])[0]
-        source = query.get("sl", ["auto"])[0]
-        target = query.get("tl", ["en"])[0]
-        translated, detected = translate(text, None if source == "auto" else source, target)
-        time.sleep(0.4)
-        self.answer(200, [[[translated, text, None, None, 10]], None, detected if source == "auto" else source])
-
     def do_GET(self):
         url = urlparse(self.path)
         query = parse_qs(url.query)
         if url.path == "/__mode":
             for service, mode in query.items():
-                if service in MODES and (mode[0] in ERRORS or mode[0] in ("ok", "slow", "refused")):
+                if service in MODES and (mode[0] in ERRORS or mode[0] in ("ok", "slow")):
                     MODES[service] = mode[0]
             self.answer(200, MODES)
         elif url.path == "/language/translate/v2/languages":
@@ -173,9 +153,6 @@ class Handler(BaseHTTPRequestHandler):
             self.answer(200, {"data": {"languages": [
                 {"language": code, **({"name": names[code]} if names else {})} for code in codes
             ]}})
-        elif url.path == "/translate_a/single":
-            # Le service web sans clé (« moteur B ») : même réponse que translate.googleapis.com.
-            self.web(query)
         elif url.path == "/v1/voices":
             if self.gate("voice"):
                 self.answer(200, {"voices": [{"languageCodes": ["en-US"], "name": "en-US-Standard-A"}]})
@@ -184,11 +161,6 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         url = urlparse(self.path)
-        if url.path == "/translate_a/single":
-            length = int(self.headers.get("Content-Length", "0"))
-            form = parse_qs(self.rfile.read(length).decode("utf-8"))
-            self.web({**parse_qs(url.query), **form})
-            return
         data = self.body()
         if url.path == "/language/translate/v2":
             if not self.gate("translation"):

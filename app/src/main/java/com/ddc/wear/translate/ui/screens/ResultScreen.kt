@@ -339,7 +339,7 @@ fun ResultContent(
                     )
                 }
                 if (failure.error == CloudError.NO_KEY || failure.error == CloudError.INVALID_KEY ||
-                    failure.error == CloudError.KEY_RESTRICTED || failure.error == CloudError.FREE_REFUSED
+                    failure.error == CloudError.KEY_RESTRICTED
                 ) {
                     item(key = "key") {
                         ActionItem(spec, stringResource(R.string.api_key), onApiKey, icon = R.drawable.ic_key)

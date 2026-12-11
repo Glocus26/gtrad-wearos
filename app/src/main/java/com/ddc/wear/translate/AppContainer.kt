@@ -11,7 +11,6 @@ import com.ddc.wear.translate.cloud.CloudEndpoints
 import com.ddc.wear.translate.cloud.CloudTranslationEngine
 import com.ddc.wear.translate.cloud.GoogleCloud
 import com.ddc.wear.translate.cloud.TranslationEngine
-import com.ddc.wear.translate.cloud.WebTranslationEngine
 import com.ddc.wear.translate.data.ApiKeys
 import com.ddc.wear.translate.data.History
 import com.ddc.wear.translate.data.HistoryStore
@@ -45,8 +44,6 @@ import okhttp3.OkHttpClient
 /** Replacements for the real services, for tests and the demo mode. */
 class ContainerOverrides(
     val engine: TranslationEngine? = null,
-    /** Stands in for the keyless web translation. */
-    val webEngine: TranslationEngine? = null,
     val speaker: Speaker? = null,
     val watchVoice: VoiceEngine? = null,
     val cloudVoice: VoiceEngine? = null,
@@ -89,14 +86,9 @@ class AppContainer(
 
     private val cloudEngine: TranslationEngine = overrides.engine ?: CloudTranslationEngine(cloud)
 
-    /** Google Translate's free web endpoint: what translates while there is no API key. */
-    private val webEngine: TranslationEngine = overrides.webEngine ?: WebTranslationEngine(http) { endpoints.web }
-    private val cloudReplaced = overrides.engine != null
-
     /** A stand-in translator, set by the demo mode of debug builds. */
     val demoEngine = MutableStateFlow<TranslationEngine?>(null)
-    val engine: TranslationEngine
-        get() = demoEngine.value ?: if (cloudReplaced || apiKeys.key.value.isNotBlank()) cloudEngine else webEngine
+    val engine: TranslationEngine get() = demoEngine.value ?: cloudEngine
 
     /** Translation on the watch itself, for when there is no connection; null when switched off. */
     val offline: OfflineLanguages? =

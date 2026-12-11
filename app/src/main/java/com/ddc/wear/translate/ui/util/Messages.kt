@@ -61,11 +61,6 @@ fun cloudMessage(error: CloudError, service: CloudService): Message = when (erro
         stringResource(R.string.error_server_body),
         R.drawable.ic_cloud_off,
     )
-    CloudError.FREE_REFUSED -> Message(
-        stringResource(R.string.error_free_refused_title),
-        stringResource(R.string.error_free_refused_body),
-        R.drawable.ic_cloud_off,
-    )
     CloudError.UNKNOWN -> Message(
         stringResource(R.string.error_unknown_title),
         stringResource(R.string.error_unknown_body),
