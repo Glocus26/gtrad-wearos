@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Launcher label: like Google's own apps, the product name alone ("Maps", "Translate"). -->
+    <string name="app_name">Translate</string>
+    <string name="brand_google" translatable="false">Google</string>
+    <string name="brand_product">Translate</string>
+
+    <!-- Home -->
+    <string name="action_speak">Speak</string>
+    <string name="action_type">Type</string>
+    <string name="action_swap">Swap languages</string>
+    <string name="conversation">Conversation</string>
+    <string name="type_prompt">Text to translate</string>
+    <string name="recent">Recent</string>
+    <string name="history">History</string>
+    <string name="favourites">Favourites</string>
+    <string name="settings">Settings</string>
+
+    <!-- Languages -->
+    <string name="translate_from">Translate from</string>
+    <string name="translate_to">Translate to</string>
+    <string name="detect_language">Detect language</string>
+    <string name="detect_short">Detect</string>
+    <string name="detecting">Detecting…</string>
+    <string name="detected_language">%1$s · detected</string>
+    <string name="search">Search</string>
+    <string name="search_language">Language</string>
+    <string name="clear_search">Clear search</string>
+    <string name="recent_languages">Recent</string>
+    <string name="all_languages">All languages</string>
+    <string name="no_language_found">No language by that name.</string>
+
+    <!-- Listening -->
+    <string name="voice_starting">One moment…</string>
+    <string name="voice_speak_now">Speak now</string>
+    <string name="voice_processing">Got it…</string>
+    <string name="action_done_speaking">Done speaking</string>
+    <string name="retry">Retry</string>
+    <string name="open_app_settings">Allow the microphone</string>
+    <string name="voice_no_speech_title">Didn\'t catch that</string>
+    <string name="voice_no_speech_body">Tap the microphone and speak close to the watch.</string>
+    <string name="voice_no_permission_title">Microphone not allowed</string>
+    <string name="voice_no_permission_body">Allow the microphone so that the watch can hear you.</string>
+    <string name="voice_network_body">Dictation needs a connection (Wi-Fi, LTE or phone).</string>
+    <string name="voice_language_title">Dictation not available</string>
+    <string name="voice_language_body">The watch cannot take dictation in %1$s. Type instead, or switch voice input to Google Cloud.</string>
+    <string name="voice_unavailable_title">No voice input</string>
+    <string name="voice_unavailable_body">This watch has no speech recognition service. Type instead, or use Google Cloud.</string>
+    <string name="voice_failed_title">Dictation failed</string>
+    <string name="voice_failed_body">Try again, or type instead.</string>
+
+    <!-- Result -->
+    <string name="translating">Translating to %1$s…</string>
+    <string name="new_translation">New translation</string>
+    <string name="action_listen">Listen</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_star">Add to favourites</string>
+    <string name="action_unstar">Remove from favourites</string>
+    <string name="action_show">Show full screen</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_reply">Reply</string>
+    <string name="listen_original">Listen to original</string>
+    <string name="offline_translation">Translated offline</string>
+    <string name="speak_muted">The watch\'s volume is at zero.</string>
+    <string name="speak_no_voice">No voice available for %1$s.</string>
+
+    <!-- Conversation -->
+    <string name="conversation_hint">Tap a language, then speak.</string>
+    <string name="speak_in">Speak in %1$s</string>
+
+    <!-- History -->
+    <string name="history_empty">No translations yet</string>
+    <string name="history_empty_body">What you translate shows up here.</string>
+    <string name="favourites_empty">No favourites</string>
+    <string name="favourites_empty_body">Star a translation to keep it here.</string>
+    <string name="long_press_to_remove">Touch and hold an item to remove it.</string>
+    <string name="remove_entry_title">Remove from history?</string>
+    <string name="remove_favourite_title">Remove from favourites?</string>
+    <string name="clear_history">Clear history</string>
+    <string name="clear_history_title">Clear history?</string>
+    <string name="clear_history_text">Favourites are kept.</string>
+
+    <!-- Settings -->
+    <string name="settings_voice">Voice</string>
+    <string name="settings_general">General</string>
+    <string name="setting_auto_speak">Read aloud</string>
+    <string name="setting_auto_speak_hint">After each translation</string>
+    <string name="setting_slow_speech">Speak slowly</string>
+    <string name="setting_haptics">Vibrations</string>
+    <string name="setting_keep_history">Keep history</string>
+    <string name="voice_input_setting">Voice input</string>
+    <string name="voice_output_setting">Reading voice</string>
+    <string name="offline_languages">Offline languages</string>
+    <string name="option_auto">Automatic</string>
+    <string name="option_watch">Watch</string>
+    <string name="option_dialog">System window</string>
+    <string name="option_cloud">Google Cloud</string>
+    <string name="voice_input_auto_hint">The best way available</string>
+    <string name="voice_input_watch_hint">On the watch, inside the app</string>
+    <string name="voice_input_dialog_hint">Wear OS dictation screen</string>
+    <string name="voice_input_cloud_hint">Speech-to-Text, every language</string>
+    <string name="voice_output_auto_hint">The watch\'s voices, or else Google Cloud</string>
+    <string name="voice_output_watch_hint">Only the watch\'s voices</string>
+    <string name="voice_output_cloud_hint">Text-to-Speech, every language</string>
+    <string name="cloud_speech_footnote">Google Cloud uses your API key: enable “%1$s” in your project.</string>
+    <string name="about">Translate for Wear OS %1$s\nTranslations by Google.\nA Ddc Apps app, not an official Google product.</string>
+
+    <!-- API key -->
+    <string name="api_key">API key</string>
+    <string name="key_none">None: free mode</string>
+    <string name="key_built_in">Built in</string>
+    <string name="key_typed">Typed on the watch</string>
+    <string name="key_status_none">No API key</string>
+    <string name="key_status_none_body">Without a key, translations use Google Translate\'s free web service, which Google may limit. A Google Cloud key makes them dependable.</string>
+    <string name="key_status_built_in">Built-in key</string>
+    <string name="key_status_typed">Key typed here</string>
+    <string name="key_malformed">This does not look like a Google key (AIza… and 39 characters).</string>
+    <string name="key_type">Enter a key</string>
+    <string name="key_replace">Replace the key</string>
+    <string name="key_test">Test the key</string>
+    <string name="key_remove">Remove this key</string>
+    <string name="key_help">Create the key in the Google Cloud console (APIs &amp; Services → Credentials) and enable “Cloud Translation API”. Tip: when the keyboard opens, your phone offers to type there, so you can paste the key.</string>
+    <string name="service_translation">Translation</string>
+    <string name="service_speech">Voice input</string>
+    <string name="service_voice">Reading voice</string>
+    <string name="service_problem">%1$s: %2$s</string>
+
+    <!-- Google Cloud errors -->
+    <string name="error_no_key_title">API key needed</string>
+    <string name="error_no_key_body">Add your Google Cloud key in the settings.</string>
+    <string name="error_invalid_key_title">Key refused</string>
+    <string name="error_invalid_key_body">Google does not recognise this API key. Check it in the settings.</string>
+    <string name="error_api_disabled_title">API not enabled</string>
+    <string name="error_api_disabled_body">Enable “%1$s” in your Google Cloud project, then try again in a minute.</string>
+    <string name="error_billing_title">Billing needed</string>
+    <string name="error_billing_body">Link a billing account to your Google Cloud project. The free quota stays free.</string>
+    <string name="error_restricted_title">Key restricted</string>
+    <string name="error_restricted_body">The key\'s restrictions block “%1$s”. Allow it in the Google Cloud console.</string>
+    <string name="error_quota_title">Quota used up</string>
+    <string name="error_quota_body">Your Google Cloud quota is exhausted for now. Try again later.</string>
+    <string name="error_free_refused_title">Free service refused</string>
+    <string name="error_free_refused_body">Google is limiting translation without a key for now. Try again later, or add an API key.</string>
+    <string name="error_bad_request_title">Can\'t translate this</string>
+    <string name="error_bad_request_body">Google could not handle the request. The language may not be supported.</string>
+    <string name="error_network_title">No connection</string>
+    <string name="error_network_body">Check the watch\'s connection (Wi-Fi, LTE or phone).</string>
+    <string name="error_server_title">Google is not answering</string>
+    <string name="error_server_body">Try again in a moment.</string>
+    <string name="error_unknown_title">Something went wrong</string>
+    <string name="error_unknown_body">Try again.</string>
+
+    <!-- Removing the API key -->
+    <string name="key_remove_title">Remove the key?</string>
+    <string name="key_remove_text">It will have to be typed again.</string>
+
+    <!-- Offline languages -->
+    <string name="offline_hint">Downloaded languages work without a connection. About 30 MB each.</string>
+    <string name="offline_ready">On the watch</string>
+    <string name="offline_built_in">Included</string>
+    <string name="offline_downloading">Downloading…</string>
+    <string name="offline_failed">Failed. Tap to retry</string>
+    <string name="offline_download">Download %1$s</string>
+    <string name="offline_remove_title">Remove %1$s?</string>
+    <string name="offline_remove_text">It can be downloaded again later.</string>
+
+    <!-- Tile and complication -->
+    <string name="tile_description">Speak, type or start a conversation</string>
+    <string name="complication_title">Translate</string>
+    <string name="complication_description">Translate: %1$s</string>
+</resources>

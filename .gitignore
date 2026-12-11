@@ -1,0 +1,12 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+keystores/
+# Clé API Google Cloud
+apikey.properties
+# APK prêt à installer : il contient la clé API
+release/
+__pycache__/

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Nom dans le lanceur : comme les apps de Google, le nom du produit seul (« Maps », « Traduction »). -->
+    <string name="app_name">Traduction</string>
+    <string name="brand_product">Traduction</string>
+
+    <!-- Accueil -->
+    <string name="action_speak">Parler</string>
+    <string name="action_type">Saisir</string>
+    <string name="action_swap">Inverser les langues</string>
+    <string name="conversation">Conversation</string>
+    <string name="type_prompt">Texte à traduire</string>
+    <string name="recent">Récentes</string>
+    <string name="history">Historique</string>
+    <string name="favourites">Favoris</string>
+    <string name="settings">Paramètres</string>
+
+    <!-- Langues -->
+    <string name="translate_from">Traduire depuis</string>
+    <string name="translate_to">Traduire vers</string>
+    <string name="detect_language">Détecter la langue</string>
+    <string name="detect_short">Détecter</string>
+    <string name="detecting">Détection…</string>
+    <string name="detected_language">%1$s · détecté</string>
+    <string name="search">Rechercher</string>
+    <string name="search_language">Langue</string>
+    <string name="clear_search">Effacer la recherche</string>
+    <string name="recent_languages">Récentes</string>
+    <string name="all_languages">Toutes les langues</string>
+    <string name="no_language_found">Aucune langue de ce nom.</string>
+
+    <!-- Écoute -->
+    <string name="voice_starting">Un instant…</string>
+    <string name="voice_speak_now">Parlez maintenant</string>
+    <string name="voice_processing">C\'est noté…</string>
+    <string name="action_done_speaking">J\'ai fini de parler</string>
+    <string name="retry">Réessayer</string>
+    <string name="open_app_settings">Autoriser le micro</string>
+    <string name="voice_no_speech_title">Je n\'ai rien entendu</string>
+    <string name="voice_no_speech_body">Touchez le micro et parlez près de la montre.</string>
+    <string name="voice_no_permission_title">Micro non autorisé</string>
+    <string name="voice_no_permission_body">Autorisez le micro pour que la montre vous entende.</string>
+    <string name="voice_network_body">La dictée a besoin d\'une connexion (Wi-Fi, LTE ou téléphone).</string>
+    <string name="voice_language_title">Dictée indisponible</string>
+    <string name="voice_language_body">La dictée de la montre ne gère pas cette langue (%1$s). Utilisez le clavier, ou passez la saisie vocale sur Google Cloud.</string>
+    <string name="voice_unavailable_title">Pas de saisie vocale</string>
+    <string name="voice_unavailable_body">Cette montre n\'a pas de service de reconnaissance vocale. Utilisez le clavier, ou Google Cloud.</string>
+    <string name="voice_failed_title">La dictée a échoué</string>
+    <string name="voice_failed_body">Réessayez, ou utilisez le clavier.</string>
+
+    <!-- Résultat -->
+    <string name="translating">Traduction · %1$s…</string>
+    <string name="new_translation">Nouvelle traduction</string>
+    <string name="action_listen">Écouter</string>
+    <string name="action_stop">Arrêter</string>
+    <string name="action_star">Ajouter aux favoris</string>
+    <string name="action_unstar">Retirer des favoris</string>
+    <string name="action_show">Afficher en plein écran</string>
+    <string name="action_edit">Modifier</string>
+    <string name="action_reply">Répondre</string>
+    <string name="listen_original">Écouter l\'original</string>
+    <string name="offline_translation">Traduit hors connexion</string>
+    <string name="speak_muted">Le volume de la montre est à zéro.</string>
+    <string name="speak_no_voice">Pas de voix disponible pour : %1$s.</string>
+
+    <!-- Conversation -->
+    <string name="conversation_hint">Touchez une langue, puis parlez.</string>
+    <string name="speak_in">Parler : %1$s</string>
+
+    <!-- Historique -->
+    <string name="history_empty">Aucune traduction</string>
+    <string name="history_empty_body">Vos traductions apparaîtront ici.</string>
+    <string name="favourites_empty">Aucun favori</string>
+    <string name="favourites_empty_body">Ajoutez une étoile à une traduction pour la garder ici.</string>
+    <string name="long_press_to_remove">Appui long sur un élément pour le retirer.</string>
+    <string name="remove_entry_title">Retirer de l\'historique ?</string>
+    <string name="remove_favourite_title">Retirer des favoris ?</string>
+    <string name="clear_history">Effacer l\'historique</string>
+    <string name="clear_history_title">Effacer l\'historique ?</string>
+    <string name="clear_history_text">Les favoris sont conservés.</string>
+
+    <!-- Paramètres -->
+    <string name="settings_voice">Voix</string>
+    <string name="settings_general">Général</string>
+    <string name="setting_auto_speak">Lecture automatique</string>
+    <string name="setting_auto_speak_hint">Après chaque traduction</string>
+    <string name="setting_slow_speech">Lecture lente</string>
+    <string name="setting_haptics">Vibrations</string>
+    <string name="setting_keep_history">Garder l\'historique</string>
+    <string name="voice_input_setting">Saisie vocale</string>
+    <string name="voice_output_setting">Voix de lecture</string>
+    <string name="offline_languages">Langues hors connexion</string>
+    <string name="option_auto">Automatique</string>
+    <string name="option_watch">Montre</string>
+    <string name="option_dialog">Fenêtre système</string>
+    <string name="option_cloud">Google Cloud</string>
+    <string name="voice_input_auto_hint">Le meilleur moyen disponible</string>
+    <string name="voice_input_watch_hint">Sur la montre, dans l\'app</string>
+    <string name="voice_input_dialog_hint">Écran de dictée de Wear OS</string>
+    <string name="voice_input_cloud_hint">Speech-to-Text, toutes les langues</string>
+    <string name="voice_output_auto_hint">Les voix de la montre, sinon Google Cloud</string>
+    <string name="voice_output_watch_hint">Seulement les voix de la montre</string>
+    <string name="voice_output_cloud_hint">Text-to-Speech, toutes les langues</string>
+    <string name="cloud_speech_footnote">Google Cloud utilise votre clé API : activez « %1$s » dans votre projet.</string>
+    <string name="about">Traduction pour Wear OS %1$s\nTraductions par Google.\nUne app Ddc Apps, pas un produit officiel de Google.</string>
+
+    <!-- Clé API -->
+    <string name="api_key">Clé API</string>
+    <string name="key_none">Aucune : mode gratuit</string>
+    <string name="key_built_in">Intégrée</string>
+    <string name="key_typed">Saisie sur la montre</string>
+    <string name="key_status_none">Aucune clé API</string>
+    <string name="key_status_none_body">Sans clé, les traductions passent par le service web gratuit de Google Traduction, que Google peut limiter. Une clé Google Cloud les rend fiables.</string>
+    <string name="key_status_built_in">Clé intégrée</string>
+    <string name="key_status_typed">Clé saisie ici</string>
+    <string name="key_malformed">Cela ne ressemble pas à une clé Google (AIza… et 39 caractères).</string>
+    <string name="key_type">Saisir une clé</string>
+    <string name="key_replace">Remplacer la clé</string>
+    <string name="key_test">Tester la clé</string>
+    <string name="key_remove">Supprimer cette clé</string>
+    <string name="key_help">Créez la clé dans la console Google Cloud (API et services → Identifiants) et activez « Cloud Translation API ». Astuce : quand le clavier s\'ouvre, votre téléphone propose de saisir depuis celui-ci, ce qui permet de coller la clé.</string>
+    <string name="service_translation">Traduction</string>
+    <string name="service_speech">Saisie vocale</string>
+    <string name="service_voice">Voix de lecture</string>
+    <string name="service_problem">%1$s : %2$s</string>
+
+    <!-- Erreurs Google Cloud -->
+    <string name="error_no_key_title">Clé API requise</string>
+    <string name="error_no_key_body">Ajoutez votre clé Google Cloud dans les paramètres.</string>
+    <string name="error_invalid_key_title">Clé refusée</string>
+    <string name="error_invalid_key_body">Google ne reconnaît pas cette clé API. Vérifiez-la dans les paramètres.</string>
+    <string name="error_api_disabled_title">API non activée</string>
+    <string name="error_api_disabled_body">Activez « %1$s » dans votre projet Google Cloud, puis réessayez dans une minute.</string>
+    <string name="error_billing_title">Facturation requise</string>
+    <string name="error_billing_body">Associez un compte de facturation à votre projet Google Cloud. Le quota gratuit reste gratuit.</string>
+    <string name="error_restricted_title">Clé restreinte</string>
+    <string name="error_restricted_body">Les restrictions de la clé bloquent « %1$s ». Autorisez-la dans la console Google Cloud.</string>
+    <string name="error_quota_title">Quota épuisé</string>
+    <string name="error_quota_body">Votre quota Google Cloud est épuisé pour le moment. Réessayez plus tard.</string>
+    <string name="error_free_refused_title">Service gratuit refusé</string>
+    <string name="error_free_refused_body">Google limite pour l\'instant la traduction sans clé. Réessayez plus tard, ou ajoutez une clé API.</string>
+    <string name="error_bad_request_title">Traduction impossible</string>
+    <string name="error_bad_request_body">Google n\'a pas pu traiter la demande. La langue n\'est peut-être pas prise en charge.</string>
+    <string name="error_network_title">Pas de connexion</string>
+    <string name="error_network_body">Vérifiez la connexion de la montre (Wi-Fi, LTE ou téléphone).</string>
+    <string name="error_server_title">Google ne répond pas</string>
+    <string name="error_server_body">Réessayez dans un instant.</string>
+    <string name="error_unknown_title">Une erreur est survenue</string>
+    <string name="error_unknown_body">Réessayez.</string>
+
+    <!-- Removing the API key -->
+    <string name="key_remove_title">Supprimer la clé ?</string>
+    <string name="key_remove_text">Il faudra la saisir à nouveau.</string>
+
+    <!-- Offline languages -->
+    <string name="offline_hint">Les langues téléchargées se traduisent sans connexion. Environ 30 Mo chacune.</string>
+    <string name="offline_ready">Sur la montre</string>
+    <string name="offline_built_in">Incluse</string>
+    <string name="offline_downloading">Téléchargement…</string>
+    <string name="offline_failed">Échec. Touchez pour réessayer</string>
+    <string name="offline_download">Télécharger : %1$s</string>
+    <string name="offline_remove_title">Supprimer %1$s ?</string>
+    <string name="offline_remove_text">Elle pourra être téléchargée à nouveau.</string>
+
+    <!-- Tile and complication -->
+    <string name="tile_description">Parler, saisir ou lancer une conversation</string>
+    <string name="complication_title">Traduire</string>
+    <string name="complication_description">Traduire : %1$s</string>
+</resources>
