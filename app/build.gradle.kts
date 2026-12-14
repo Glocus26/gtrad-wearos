@@ -25,6 +25,12 @@ val apiKeyProps = Properties().apply {
 }
 val bundledApiKey: String = (apiKeyProps.getProperty("apiKey") ?: "").trim()
 
+// Page web ouverte sur le téléphone pour y coller la clé : docs/index.html, publiée par GitHub
+// Pages (-PkeyPageUrl=… pour en essayer une autre). Vide : la montre ne propose pas la saisie
+// sur le téléphone.
+val keyPageUrl: String =
+    (providers.gradleProperty("keyPageUrl").orNull ?: "https://glocus26.github.io/gtrad-wearos/").trim()
+
 android {
     namespace = "com.ddc.wear.translate"
     compileSdk {
@@ -40,6 +46,7 @@ android {
         versionName = "1.0"
 
         buildConfigField("String", "CLOUD_API_KEY", "\"$bundledApiKey\"")
+        buildConfigField("String", "KEY_PAGE_URL", "\"$keyPageUrl\"")
     }
 
     signingConfigs {
@@ -124,6 +131,7 @@ dependencies {
     implementation(libs.wear.compose.foundation)
     implementation(libs.wear.compose.navigation)
     implementation(libs.wear.input)
+    implementation(libs.wear.phone.interactions)
 
     // Tuile et complication
     implementation(libs.wear.tiles)

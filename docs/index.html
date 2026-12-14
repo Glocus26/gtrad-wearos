@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>API key</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #101418; color: #e1e2e8; font: 16px/1.45 system-ui, sans-serif; padding: 20px;
+  }
+  main { width: 100%; max-width: 420px; background: #1c2024; border-radius: 28px; padding: 24px; }
+  h1 { font-size: 22px; font-weight: 500; margin: 0 0 8px; }
+  p { margin: 0 0 16px; color: #c1c7d0; }
+  input[type=text] {
+    width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid #8b919b;
+    background: transparent; color: inherit; font: 15px ui-monospace, monospace;
+  }
+  input[type=text]:focus { outline: 2px solid #a0cafd; border-color: transparent; }
+  .row { display: flex; gap: 12px; margin-top: 16px; }
+  button {
+    flex: 1; padding: 14px; border-radius: 100px; border: 0; font: inherit; font-weight: 500;
+    background: #a0cafd; color: #003258;
+  }
+  button.tonal { background: #3b4858; color: #d7e3f8; }
+  button:disabled { opacity: .4; }
+  #note { min-height: 1.45em; margin: 12px 0 0; font-size: 14px; color: #ffb4ab; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1 data-t="title"></h1>
+
+  <!-- The page only works when the watch opened it: it answers to the address the watch gave. -->
+  <p id="lost" data-t="lost" hidden></p>
+
+  <form id="form" method="get" hidden>
+    <p data-t="intro"></p>
+    <input type="text" id="key" name="code" autocomplete="off" autocapitalize="off" autocorrect="off"
+           spellcheck="false" placeholder="AIza…" required>
+    <!-- The ticket the relay gave us: it needs it back, untouched, to find the watch again. -->
+    <input type="hidden" id="state" name="state">
+    <p id="note"></p>
+    <div class="row">
+      <button type="button" class="tonal" id="paste" data-t="paste" hidden></button>
+      <button type="submit" data-t="send"></button>
+    </div>
+  </form>
+</main>
+
+<script>
+  var TEXTS = {
+    en: {
+      title: 'API key for the watch',
+      intro: 'Paste your Google Cloud API key. It goes straight to your watch and is not kept here.',
+      lost: 'Open this page from the watch: Settings → API key → Enter on the phone.',
+      paste: 'Paste',
+      send: 'Send to the watch',
+      bad: 'This does not look like a Google key (AIza… and 39 characters).'
+    },
+    fr: {
+      title: 'Clé API pour la montre',
+      intro: 'Collez votre clé API Google Cloud. Elle part directement vers la montre et n’est pas conservée ici.',
+      lost: 'Ouvrez cette page depuis la montre : Paramètres → Clé API → Saisir sur le téléphone.',
+      paste: 'Coller',
+      send: 'Envoyer à la montre',
+      bad: 'Cela ne ressemble pas à une clé Google (AIza… et 39 caractères).'
+    }
+  };
+  var t = TEXTS[(navigator.language || 'en').slice(0, 2)] || TEXTS.en;
+  document.documentElement.lang = t === TEXTS.fr ? 'fr' : 'en';
+  document.title = t.title;
+  document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = t[e.dataset.t]; });
+
+  var params = new URLSearchParams(location.search);
+  var back = params.get('redirect_uri') || '';
+  // The key is only ever handed to Wear OS's own relay, never to an address made up by a link.
+  var trusted = /^https:\/\/wear\.googleapis(-cn)?\.com\/3p_auth\/[A-Za-z0-9._]+$/.test(back);
+
+  var form = document.getElementById('form');
+  var field = document.getElementById('key');
+  var note = document.getElementById('note');
+  var paste = document.getElementById('paste');
+
+  if (!trusted) {
+    document.getElementById('lost').hidden = false;
+  } else {
+    form.action = back;
+    var state = document.getElementById('state');
+    if (params.has('state')) state.value = params.get('state'); else state.disabled = true;
+    form.hidden = false;
+    field.focus();
+
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      paste.hidden = false;
+      paste.addEventListener('click', function () {
+        navigator.clipboard.readText().then(function (text) {
+          field.value = text.trim();
+          note.textContent = '';
+        }).catch(function () { field.focus(); });
+      });
+    }
+
+    field.addEventListener('input', function () { note.textContent = ''; });
+    form.addEventListener('submit', function (event) {
+      field.value = field.value.trim();
+      if (!/^AIza[0-9A-Za-z_-]{35}$/.test(field.value)) {
+        event.preventDefault();
+        note.textContent = t.bad;
+      }
+    });
+  }
+</script>
+</body>
+</html>

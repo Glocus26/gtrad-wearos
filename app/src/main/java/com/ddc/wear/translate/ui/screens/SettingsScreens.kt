@@ -52,6 +52,7 @@ import com.ddc.wear.translate.ui.components.itemModifier
 import com.ddc.wear.translate.ui.components.plainItem
 import com.ddc.wear.translate.ui.util.apiName
 import com.ddc.wear.translate.ui.util.cloudMessage
+import com.ddc.wear.translate.ui.util.rememberPhoneInput
 import com.ddc.wear.translate.ui.util.rememberTextInput
 import kotlinx.coroutines.launch
 
@@ -314,6 +315,23 @@ fun ApiKeyScreen(container: AppContainer) {
     val prompt = stringResource(R.string.api_key)
     var confirmRemove by remember { mutableStateOf(false) }
 
+    // Pasting on the phone: what comes back replaces the key only if it looks like one, so that
+    // a slip there cannot cost the key already in place.
+    var phone by remember { mutableStateOf(PhoneEntry.IDLE) }
+    val askPhone = rememberPhoneInput(
+        pageUrl = BuildConfig.KEY_PAGE_URL,
+        onText = { text ->
+            if (ApiKeys.looksValid(text)) {
+                phone = PhoneEntry.IDLE
+                container.apiKeys.setTyped(text)
+                typedNow = true
+            } else {
+                phone = PhoneEntry.NOT_A_KEY
+            }
+        },
+        onFailure = { phone = PhoneEntry.FAILED },
+    )
+
     ApiKeyContent(
         keySource = key.let { container.apiKeys.source },
         maskedKey = mask(key),
@@ -322,6 +340,11 @@ fun ApiKeyScreen(container: AppContainer) {
         onType = { typeKey(prompt) },
         onTest = { runTest() },
         onRemove = { confirmRemove = true },
+        phone = phone,
+        onPhone = if (BuildConfig.KEY_PAGE_URL.isEmpty()) null else ({
+            phone = PhoneEntry.WAITING
+            askPhone()
+        }),
     )
 
     // Forty characters typed on a watch are not to be lost to a slip of the finger.
@@ -357,6 +380,9 @@ fun ApiKeyContent(
     onType: () -> Unit,
     onTest: () -> Unit,
     onRemove: () -> Unit,
+    phone: PhoneEntry = PhoneEntry.IDLE,
+    /** Null when the key cannot be entered on the phone. */
+    onPhone: (() -> Unit)? = null,
 ) {
     val listState = rememberTransformingLazyColumnState()
     // The verdict of a test appears above the button that started it: bring it into view.
@@ -425,13 +451,35 @@ fun ApiKeyContent(
             item(key = "advice") { CaptionItem(spec, cloudMessage(error!!, service).body) }
         }
 
+        // The phone comes first: forty characters are pasted there, and typed here.
+        val needed = keySource == KeySource.NONE
+        if (onPhone != null) {
+            item(key = "phone") {
+                ActionItem(
+                    spec = spec,
+                    label = stringResource(R.string.key_on_phone),
+                    onClick = onPhone,
+                    icon = R.drawable.ic_key,
+                    colors = if (needed) ButtonDefaults.buttonColors() else ButtonDefaults.filledTonalButtonColors(),
+                )
+            }
+            phoneNote(phone)?.let { (text, isError) ->
+                item(key = "phone-note") {
+                    CaptionItem(
+                        spec,
+                        stringResource(text),
+                        color = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
         item(key = "type") {
             ActionItem(
                 spec = spec,
                 label = stringResource(if (keySource == KeySource.TYPED) R.string.key_replace else R.string.key_type),
                 onClick = onType,
                 icon = R.drawable.ic_keyboard,
-                colors = if (keySource == KeySource.NONE) ButtonDefaults.buttonColors() else ButtonDefaults.filledTonalButtonColors(),
+                colors = if (needed && onPhone == null) ButtonDefaults.buttonColors() else ButtonDefaults.filledTonalButtonColors(),
             )
         }
         if (keySource != KeySource.NONE) {
@@ -452,6 +500,17 @@ fun ApiKeyContent(
         }
         item(key = "help") { CaptionItem(spec, stringResource(R.string.key_help)) }
     }
+}
+
+/** Where entering the key on the phone stands. */
+enum class PhoneEntry { IDLE, WAITING, FAILED, NOT_A_KEY }
+
+/** The line under the phone button, and whether it reports a problem. */
+private fun phoneNote(phone: PhoneEntry): Pair<Int, Boolean>? = when (phone) {
+    PhoneEntry.IDLE -> null
+    PhoneEntry.WAITING -> R.string.key_phone_waiting to false
+    PhoneEntry.FAILED -> R.string.key_phone_failed to true
+    PhoneEntry.NOT_A_KEY -> R.string.key_malformed to true
 }
 
 private fun CloudService.label(): Int = when (this) {

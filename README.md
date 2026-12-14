@@ -63,8 +63,8 @@ activée, facturation, restriction…), compile l'APK signé dans `release/Tradu
 puis l'installe en te guidant pour connecter la montre.
 
 Sans clé (`python tools/setup.py --no-key`), l'APK se compile quand même : seules les langues
-téléchargées se traduisent alors (sur la montre), et une clé peut être ajoutée plus tard sur la montre, dans *Paramètres > Clé API* (au moment de taper, le téléphone propose son propre
-clavier : on peut y coller la clé).
+téléchargées se traduisent alors (sur la montre), et une clé peut être ajoutée plus tard sur la montre, dans *Paramètres > Clé API* (« Saisir sur le téléphone » ouvre une page
+sur le téléphone, où il suffit de la coller).
 
 ### 3. Installation sur la montre (adb sans fil)
 

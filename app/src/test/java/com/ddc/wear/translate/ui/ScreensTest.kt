@@ -12,6 +12,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -43,6 +44,7 @@ import com.ddc.wear.translate.data.ModelState
 import kotlinx.coroutines.CompletableDeferred
 import com.ddc.wear.translate.ui.screens.ApiKeyContent
 import com.ddc.wear.translate.ui.screens.OfflineContent
+import com.ddc.wear.translate.ui.screens.PhoneEntry
 import com.ddc.wear.translate.ui.screens.OfflineRow
 import com.ddc.wear.translate.ui.screens.ConversationContent
 import com.ddc.wear.translate.ui.screens.FullScreenTextContent
@@ -1191,7 +1193,7 @@ class ScreensTest {
         var wellFormed by mutableStateOf(true)
         var test by mutableStateOf(KeyTest(running = true, results = mapOf(CloudService.TRANSLATION to null)))
         compose.setScreen { ApiKeyContent(source, "AIzaSy…stuv", wellFormed, test, {}, {}, {}) }
-        compose.onNodeWithText("Key typed here").assertIsDisplayed()
+        compose.onNodeWithText("Your key").assertIsDisplayed()
         compose.shot("api_key_testing")
 
         test = KeyTest(results = mapOf(CloudService.TRANSLATION to null, CloudService.SPEECH to null, CloudService.VOICE to null))
@@ -1222,6 +1224,33 @@ class ScreensTest {
         test = KeyTest(results = CloudService.entries.associateWith { CloudError.INVALID_KEY })
         wellFormed = false
         compose.shot("api_key_refused_2")
+    }
+
+    @Test
+    fun api_key_on_the_phone() {
+        var phone by mutableStateOf(PhoneEntry.IDLE)
+        var asked = 0
+        compose.setScreen {
+            ApiKeyContent(KeySource.NONE, "", true, KeyTest(), {}, {}, {}, phone = phone, onPhone = { asked++ })
+        }
+        scrollDown()
+        compose.shot("api_key_phone_1")
+        compose.onNodeWithText("Enter on the phone").performClick()
+        assertEquals(1, asked)
+
+        // While the page is open on the phone, the screen says what to do there. The button
+        // stays live: a page closed without sending must not leave the user stuck.
+        phone = PhoneEntry.WAITING
+        compose.onNodeWithText("Enter on the phone").assertIsEnabled()
+        compose.onNodeWithText("Paste the key in the page opened on your phone.").assertExists()
+        compose.shot("api_key_phone_waiting")
+
+        phone = PhoneEntry.NOT_A_KEY
+        compose.onNodeWithText("This does not look like a Google key (AIza… and 39 characters).").assertExists()
+
+        phone = PhoneEntry.FAILED
+        compose.onNodeWithText("The phone sent nothing back. Check that it is in range and try again.").assertExists()
+        compose.shot("api_key_phone_failed")
     }
 
     // ───────────────────────────── Shortcuts (tile, complication) ─────────────────────────────
@@ -1393,7 +1422,7 @@ class ScreensTest {
         launch(app)
         tap("Settings")
         tap("API key")
-        compose.onNodeWithText("Key typed here").assertIsDisplayed()
+        compose.onNodeWithText("Your key").assertIsDisplayed()
 
         tap("Remove this key")
         compose.onNodeWithText("Remove the key?").assertIsDisplayed()
