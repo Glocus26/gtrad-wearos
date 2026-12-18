@@ -22,6 +22,8 @@ coroutines = "1.11.0"
 # Traduction hors connexion (modèles Google, sur la montre).
 mlkitTranslate = "17.0.3"
 mlkitLanguageId = "17.0.6"
+# Lecture des kanji, pour écrire le japonais en lettres latines (romanisation).
+kuromoji = "0.9.0"
 # Tests
 junit = "4.13.2"
 robolectric = "4.18.1"
@@ -55,6 +57,7 @@ kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
 mlkit-translate = { group = "com.google.mlkit", name = "translate", version.ref = "mlkitTranslate" }
 mlkit-language-id = { group = "com.google.mlkit", name = "language-id", version.ref = "mlkitLanguageId" }
+kuromoji-ipadic = { group = "com.atilika.kuromoji", name = "kuromoji-ipadic", version.ref = "kuromoji" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 roborazzi = { group = "io.github.takahirom.roborazzi", name = "roborazzi", version.ref = "roborazzi" }

@@ -24,6 +24,8 @@ import com.ddc.wear.translate.data.OfflineModels
 import com.ddc.wear.translate.data.Settings
 import com.ddc.wear.translate.data.Translator
 import com.ddc.wear.translate.offline.MlKitModels
+import com.ddc.wear.translate.romanize.Romanizer
+import com.ddc.wear.translate.romanize.ScriptRomanizer
 import com.ddc.wear.translate.speech.CloudVoiceEngine
 import com.ddc.wear.translate.speech.Speaker
 import com.ddc.wear.translate.speech.VoiceCapture
@@ -39,6 +41,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
 
 /** Replacements for the real services, for tests and the demo mode. */
@@ -54,6 +59,7 @@ class ContainerOverrides(
     val isOnline: (() -> Boolean)? = null,
     /** Stands in for ML Kit; returning null switches the offline languages off altogether. */
     val offlineModels: (() -> OfflineModels?)? = null,
+    val romanizer: Romanizer? = null,
 )
 
 /** Everything the app is made of, created once per process. */
@@ -116,6 +122,9 @@ class AppContainer(
         isOnline = isOnline,
     )
 
+    /** Translations into other scripts, also shown in Latin letters. */
+    val romanizer: Romanizer = overrides.romanizer ?: ScriptRomanizer(scope)
+
     private val watchVoice: VoiceEngine = overrides.watchVoice ?: WatchVoiceEngine(context)
     private val cloudVoice: VoiceEngine = overrides.cloudVoice ?: CloudVoiceEngine(cloud, io)
     private val dialogAvailable: () -> Boolean = overrides.dialogAvailable ?: {
@@ -132,6 +141,12 @@ class AppContainer(
 
     init {
         choice.ensureDefaults()
+        // Japanese needs its dictionary: load it as soon as Japanese is one of the two languages.
+        scope.launch {
+            settings.state.map { setOf(it.source, it.target) }.distinctUntilChanged().collect { codes ->
+                codes.forEach(romanizer::prepare)
+            }
+        }
     }
 
     private companion object {

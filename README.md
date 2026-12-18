@@ -15,6 +15,8 @@ Quinze captures prises sur l'émulateur Wear OS (écran rond de la Pixel Watch 2
 
 - **Voix ou clavier**, détection automatique de la langue, plus de 130 langues ;
 - **lecture à voix haute** de la traduction, affichage **plein écran** à montrer à ton interlocuteur ;
+- **romanisation** : une traduction en japonais, chinois, russe, arabe, coréen, hindi, grec… s'affiche
+  aussi en lettres latines (« Ikura desu ka? »), calculée sur la montre, même hors connexion ;
 - **conversation** : un micro par langue, chaque phrase est traduite et lue dans l'autre langue ;
 - **historique** et **favoris**, conservés sur la montre ;
 - **tuile** et **complication** pour lancer une traduction depuis le cadran ;

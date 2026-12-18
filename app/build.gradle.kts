@@ -111,6 +111,13 @@ android {
         }
     }
 
+    packaging {
+        resources {
+            // Les deux archives de Kuromoji portent chacune leur licence.
+            pickFirsts += listOf("META-INF/LICENSE.md", "META-INF/NOTICE.md", "META-INF/CONTRIBUTORS.md")
+        }
+    }
+
     lint {
         checkReleaseBuilds = false
     }
@@ -144,6 +151,9 @@ dependencies {
     // Traduction hors connexion : les modèles embarqués de Google (ML Kit)
     implementation(libs.mlkit.translate)
     implementation(libs.mlkit.language.id)
+
+    // Romanisation : le japonais se lit avec un dictionnaire (les autres écritures avec ICU, dans Android)
+    implementation(libs.kuromoji.ipadic)
 
     implementation(libs.okhttp)
     implementation(libs.kotlinx.serialization.json)

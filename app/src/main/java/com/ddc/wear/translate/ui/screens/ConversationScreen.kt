@@ -72,6 +72,8 @@ data class Turn(
     val first: Boolean,
     val original: String,
     val translation: String? = null,
+    /** The translation in Latin letters, when it is written in another script. */
+    val romanized: String? = null,
     val failure: CloudException? = null,
 )
 
@@ -129,6 +131,9 @@ fun ConversationScreen(container: AppContainer) {
                     if (settings.haptics) haptics.performHapticFeedback(HapticFeedbackType.Confirm)
                     // A conversation is spoken: always read the translation to the other person.
                     container.speaker.speak(entry.translatedText, into)
+                    container.romanizer.romanize(entry.translatedText, into)?.let { latin ->
+                        replace(id) { it.copy(romanized = latin) }
+                    }
                 } catch (e: CloudException) {
                     replace(id) { it.copy(failure = e) }
                 }
@@ -184,7 +189,7 @@ fun ConversationContent(
     // Keep the latest words in view: all the way down, whatever the height of the last bubble.
     val rows = turns.size + (if (listening != null) 1 else 0) + (if (failed != null) 1 else 0)
     val last = turns.lastOrNull()
-    LaunchedEffect(rows, listening?.partial, listening?.processing, last?.translation, last?.failure) {
+    LaunchedEffect(rows, listening?.partial, listening?.processing, last?.translation, last?.romanized, last?.failure) {
         if (rows > 0) {
             listState.scrollToItem(rows - 1)
             listState.scrollBy(10_000f)
@@ -355,20 +360,29 @@ private fun TurnBubble(turn: Turn, speaking: Boolean, onClick: () -> Unit, modif
             )
             val failure = turn.failure
             when {
-                turn.translation != null -> Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = turn.translation,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = content,
-                        modifier = Modifier.weight(1f),
-                    )
-                    if (speaking) {
-                        Spacer(Modifier.width(4.dp))
-                        Icon(
-                            painter = painterResource(R.drawable.ic_volume_up),
-                            contentDescription = null,
-                            modifier = Modifier.size(14.dp),
-                            tint = content,
+                turn.translation != null -> {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = turn.translation,
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = content,
+                            modifier = Modifier.weight(1f),
+                        )
+                        if (speaking) {
+                            Spacer(Modifier.width(4.dp))
+                            Icon(
+                                painter = painterResource(R.drawable.ic_volume_up),
+                                contentDescription = null,
+                                modifier = Modifier.size(14.dp),
+                                tint = content,
+                            )
+                        }
+                    }
+                    if (turn.romanized != null) {
+                        Text(
+                            text = turn.romanized,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = content.copy(alpha = 0.78f),
                         )
                     }
                 }

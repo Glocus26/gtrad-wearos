@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -121,6 +122,9 @@ fun ResultScreen(
     }
 
     val entry = (current as? ResultState.Done)?.entry
+    val romanized by produceState<String?>(null, entry?.translatedText, entry?.targetLang) {
+        value = entry?.let { container.romanizer.romanize(it.translatedText, it.targetLang) }
+    }
     val sourceCode = entry?.sourceLang ?: current.request.source
     val problemText = when (val p = problem) {
         null -> null
@@ -152,6 +156,7 @@ fun ResultScreen(
         onNewVoice = onNewVoice,
         onReply = { entry?.takeIf { it.sourceLang != Languages.AUTO }?.let { onReply(it.targetLang, it.sourceLang) } },
         onApiKey = onApiKey,
+        romanized = romanized,
     )
 }
 
@@ -171,6 +176,8 @@ fun ResultContent(
     onNewVoice: () -> Unit,
     onReply: () -> Unit,
     onApiKey: () -> Unit,
+    /** The translation in Latin letters, when it is written in another script. */
+    romanized: String? = null,
 ) {
     val entry = (state as? ResultState.Done)?.entry
     val failure = state as? ResultState.Failed
@@ -258,6 +265,14 @@ fun ResultContent(
                             },
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
+                        if (romanized != null) {
+                            Text(
+                                text = romanized,
+                                modifier = Modifier.padding(top = 2.dp),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.78f),
+                            )
+                        }
                     }
                 }
                 item(key = "actions") {

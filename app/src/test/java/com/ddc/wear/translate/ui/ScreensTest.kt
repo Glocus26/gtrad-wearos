@@ -680,6 +680,43 @@ class ScreensTest {
     }
 
     @Test
+    fun result_in_another_script_shows_it_in_latin_letters_too() {
+        var state by mutableStateOf<ResultState>(
+            ResultState.Done(
+                Request("Où se trouve la gare de Tokyo ?", "fr", "ja"),
+                entry("Où se trouve la gare de Tokyo ?", "東京駅はどこですか？", targetLang = "ja"),
+            ),
+        )
+        var target by mutableStateOf("Japanese")
+        var romanized by mutableStateOf<String?>("Tōkyō eki wa doko desu ka?")
+        compose.setScreen {
+            ResultContent(state, "French", target, null, null, {}, {}, {}, {}, {}, {}, {}, {}, {}, romanized = romanized)
+        }
+        compose.onNodeWithText("Tōkyō eki wa doko desu ka?").assertIsDisplayed()
+        compose.shot("result_romanized_japanese")
+
+        state = ResultState.Done(
+            Request("Merci beaucoup", "fr", "ru"),
+            entry("Merci beaucoup", "Большое спасибо", targetLang = "ru"),
+        )
+        target = "Russian"
+        romanized = "Bol'shoye spasibo"
+        compose.shot("result_romanized_russian")
+    }
+
+    @Test
+    fun the_romanization_follows_a_translation_into_japanese() {
+        val app = TestApp()
+        app.container.choice.setTarget("ja")
+        launch(app)
+        app.watch.events = listOf(VoiceEvent.Ready, VoiceEvent.Final("Combien ça coûte ?"))
+        tapIcon("Speak")
+        compose.waitUntil(10_000) { shown("Ikura desu ka?") }
+        compose.onNodeWithText("いくらですか？").assertIsDisplayed()
+        compose.shot("result_romanized_app")
+    }
+
+    @Test
     fun result_failures() {
         val request = Request("Où se trouve la gare ?", "fr", "en")
         var state by mutableStateOf<ResultState>(ResultState.Failed(request, CloudError.NETWORK, CloudService.TRANSLATION))
@@ -953,6 +990,19 @@ class ScreensTest {
         side = false
         voice = VoiceState.Failed("en", VoiceError.NO_SPEECH)
         compose.shot("conversation_no_speech")
+    }
+
+    @Test
+    fun conversation_in_another_script() {
+        val turns = listOf(
+            Turn(1, first = true, original = "Où se trouve la gare ?", translation = "駅はどこですか？", romanized = "Eki wa doko desu ka?"),
+            Turn(2, first = false, original = "徒歩で約10分です", translation = "C'est à environ dix minutes à pied"),
+        )
+        compose.setScreen {
+            ConversationContent("FR", "JA", "French", "Japanese", turns, VoiceState.Idle, null, null, {}, {}, {})
+        }
+        compose.onNodeWithText("Eki wa doko desu ka?").assertIsDisplayed()
+        compose.shot("conversation_romanized")
     }
 
     @Test
